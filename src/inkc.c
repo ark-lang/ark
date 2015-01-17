@@ -1,21 +1,21 @@
-#include "jayfor.h"
+#include "inkc.h"
 
 bool DEBUG_MODE = false;
-char *OUTPUT_EXECUTABLE_NAME = "a.j4e";
+char *OUTPUT_EXECUTABLE_NAME = "a";
 
-static void parseArgument(argument *arg) {
+static void parse_argument(argument *arg) {
 	char argument = arg->argument[0];
 
 	switch (argument) {
 		case 'v':
-			printf("jayfor Version: %s\n", JAYFOR_VERSION);
+			printf("inkc version: %s\n", JAYFOR_VERSION);
 			exit(1);
 			break;
 		case 'd':
 			DEBUG_MODE = true;
 			break;
 		case 'h':
-			printf("jayfor Argument List\n");
+			printf("Ink-Lang Argument List\n");
 			printf("\t-h,\t shows a help menu\n");
 			printf("\t-v,\t shows current version\n");
 			printf("\t-d,\t logs extra debug information\n");
@@ -34,12 +34,12 @@ static void parseArgument(argument *arg) {
 	}
 }
 
-jayfor *create_jayfor(int argc, char** argv) {
+inkc *create_inkc(int argc, char** argv) {
 	// not enough args just throw an error
 	if (argc <= 1) {
 		error_message("error: no input files\n");
 	}
-	jayfor *self = safe_malloc(sizeof(*self));
+	inkc *self = safe_malloc(sizeof(*self));
 	self->filename = NULL;
 
 	int i;
@@ -68,7 +68,7 @@ jayfor *create_jayfor(int argc, char** argv) {
 			}
 
 			// parse the argument
-			parseArgument(&arg);
+			parse_argument(&arg);
 		}
 		else if (strstr(argv[i], ".j4")) {
 			self->filename = argv[i];
@@ -81,7 +81,7 @@ jayfor *create_jayfor(int argc, char** argv) {
 	return self;
 }
 
-void start_jayfor(jayfor *self) {
+void start_inkc(inkc *self) {
 	// start actual useful shit here
 	self->scanner = create_scanner();
 	scan_file(self->scanner, self->filename);
@@ -103,7 +103,7 @@ void start_jayfor(jayfor *self) {
 	}
 }
 
-void destroy_jayfor(jayfor *self) {
+void destroy_inkc(inkc *self) {
 	destroy_scanner(self->scanner);
 	destroy_lexer(self->lexer);
 	destroy_parser(self->parser);
