@@ -1,5 +1,5 @@
-#ifndef jayfor_H
-#define jayfor_H
+#ifndef INK_LANG_G
+#define INK_LANG_G
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,7 +22,7 @@ typedef struct {
 } argument;
 
 /**
- * The core of jayfor
+ * The core of inkc
  */
 typedef struct {
 	scanner *scanner;
@@ -31,35 +31,35 @@ typedef struct {
 	compiler *compiler;
 	preprocessor *pproc;
 	char *filename;
-} jayfor;
+} inkc;
 
 /**
- * Creates a new jayfor instance
+ * Creates a new inkc instance
  * 
  * @argc number of arguments
  * @argv argument list
- * @return instance of jayfor
+ * @return instance of inkc
  */
-jayfor *create_jayfor(int argc, char** argv);
+inkc *create_inkc(int argc, char** argv);
 
 /**
- * Start the jayfor interpreter
+ * Start the inkc stuff
  * 
- * @param jayfor instance to start
+ * @param inkc instance to start
  */
-void start_jayfor(jayfor *jayfor);
+void start_inkc(inkc *self);
 
 /**
  * Runs the bytecode in the VM
- * @param self the jayfor instance
+ * @param self the inkc instance
  */
-void run_vm_executable(jayfor *self);
+void run_vm_executable(inkc *self);
 
 /**
- * Destroy the given jayfor instance
+ * Destroy the given inkc instance
  * 
- * @param jayfor instance to destroy
+ * @param inkc instance to destroy
  */
-void destroy_jayfor(jayfor *jayfor);
+void destroy_inkc(inkc *self);
 
-#endif // jayfor_H
+#endif // INK_LANG_H
