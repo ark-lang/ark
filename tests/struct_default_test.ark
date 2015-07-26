@@ -9,7 +9,7 @@ struct Test {
 
 func main(): int {
     // To create without defaults -> t: Test = {};
-	t: Test;
+	t := default(Test);
     
     C::printf("t.x = %d\n", t.x);
     if t.x != 1 {
